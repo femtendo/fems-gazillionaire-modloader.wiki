@@ -1,9 +1,11 @@
 # 👾 fems-gazillionaire-modloader
 
-A fan-made mod loader and (planned) online multiplayer patch for
-**Gazillionaire**. This project ships no original game code, art, or audio —
-it requires a legitimate Steam copy, verifies your installation before
-touching it, and always keeps a backup.
+A fan-made mod loader and online multiplayer patch for
+**Gazillionaire**. 
+
+**!!!NOTICE!!!**
+
+`This project ships no original game code, art, or audio — it requires a legitimate Steam copy, verifies your installation before touching it, and always keeps a backup.`
 
 The game is an Adobe AIR app wrapping a single compiled ActionScript 3 SWF,
 with no documented mod API and no data-file modding path. This project
