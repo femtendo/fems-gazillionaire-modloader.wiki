@@ -29,10 +29,12 @@ proof that decompile→recompile doesn't lose anything.
    fatal).
 3. **Cache key.** `computeCacheKey()` — for each enabled mod, hash the
    concatenated bytes of every file under its `src/`, `data/`, `assets/`
-   folders (sorted by path), combine with `{id, version}`, sort by id, hash
-   the whole set. This becomes the directory name under
-   `build/merged-src/<key>/`. Any file change in any enabled mod produces a
-   different key.
+   folders (sorted by path), combine with `{id, version}`, sort by id, and
+   also fold in a hash of every file under `engine/src` itself (fixed —
+   used to omit this, so an `engine/src` change without a mod-set change
+   could silently reuse a stale cache entry). This becomes the directory
+   name under `build/merged-src/<key>/`. Any file change in any enabled
+   mod, or in `engine/src` itself, produces a different key.
 4. **Cache check.** If `build/merged-src/<key>/` already exists and is
    non-empty, it's reused as-is — no recopying, no recompiling from
    scratch (mxmlc still runs against it, but the merge step is skipped).
@@ -53,9 +55,15 @@ proof that decompile→recompile doesn't lose anything.
    back to a plain file copy. Result written to `<merged-tree>/data/`.
 8. **Compile.** `mxmlc` invoked with `-swf-version=43 -target-player=11.1`
    against the merged tree's `Gazillionaire.as`, `-load-config+=air-config.xml`
-   (this Flex 4.6.0 SDK bundles its own AIR profile — no separate AIR SDK
-   overlay needed), output to `build/output/gazillionaire-modded.swf` —
-   same output path regardless of whether mods were involved.
+   (Apache Flex 4.16.1 — the exact version the original shipped SWF was
+   itself built with — with the HARMAN AIR SDK overlaid separately on top
+   per `tools/fetch-sdk.sh`, not bundled), plus
+   `[Frame(factoryClass="_Gazillionaire_mx_managers_SystemManager")]` on
+   the document class and `-includes=mx.core.TextFieldFactory` — both
+   required for the compiled SWF to actually boot, not just compile; see
+   [Known Issues](Known-Issues) — output to
+   `build/output/gazillionaire-modded.swf`, same output path regardless
+   of whether mods were involved.
 
 ## Why this shape
 
@@ -66,7 +74,9 @@ proof that decompile→recompile doesn't lose anything.
   but it never silently misapplies.
 - **Cache keyed on content, not just mod ids/versions**: editing a mod's
   files without bumping `version` still invalidates the cache correctly,
-  since the hash covers actual file bytes.
+  since the hash covers actual file bytes — and since `engine/src` is
+  hashed too, an engine change invalidates every mod's cache entry the
+  same way.
 - **Validation before conflict detection before compilation**: cheapest
   checks first. A mod with a typo'd `touches` entry fails in milliseconds,
   not after a multi-second `mxmlc` invocation.

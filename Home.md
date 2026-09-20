@@ -16,11 +16,15 @@ classes) rather than just config tweaks.
 
 ## Status
 
-**v0.5 — Mod Loader: done and tested.** Decompile → organized engine
-source → recompile pipeline, mod package format (class/asset/data
-overrides + new classes), conflict detection with priority overrides,
-build caching, and an installer/patcher with hash verification and
-backup/restore. See the [Roadmap](Roadmap) for what's next.
+**v0.5 — Mod Loader: done.** Decompile → organized engine source →
+recompile pipeline, mod package format (class/asset/data overrides + new
+classes), conflict detection with priority overrides, build caching, and
+an installer/patcher with hash verification and backup/restore. The
+compiled build boots to the real game on a real Steam install, with mods
+applied — confirmed live, not just via headless tests. See
+[Known Issues](Known-Issues) for what that took to fix, and the
+[Roadmap](Roadmap) for what's next (mod stacking through a real build is
+the next thing to verify, ahead of starting multiplayer).
 
 ## Where to start
 

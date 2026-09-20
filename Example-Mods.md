@@ -7,12 +7,22 @@ without noise.
 
 | Folder | Mod id | Demonstrates |
 |--------|--------|---------------|
-| `hello-world-mod` | `hello-world-example` | Overriding an existing class (`GameStrings`) — changes the "Your Cash" label string. |
+| `hello-world-mod` | `hello-world-example` | Overriding an existing class (`GameStrings`) — changes the "Your Cash" label string (shown on the Market/Supply cargo screens, not the main planet menu). |
 | `second-example-mod` | `second-example` | A second, disjoint class override (`LoadScreen`) — used to prove mod *stacking* works, not just single-mod builds. |
 | `third-example-new-class` | `third-example` | Adding a brand new class (`ModWelcomeBanner`) that has no counterpart in the base engine. |
 | `fourth-example-asset-override` | `fourth-example` | Overriding a drop-in asset — replaces `engine/src/assets/109.png`. |
 | `fifth-example-data-a` | `fifth-example` | Ships `data/balance.json` setting `fuelPriceMultiplier`. |
 | `sixth-example-data-b` | `sixth-example` | Ships `data/balance.json` setting `startingCash` — combines with `fifth-example`'s file via key-level merge (see [Conflict Resolution](Conflict-Resolution)). |
+
+**Note on `hello-world-mod`**: it originally overrode a `GameStrings` key
+(`your_cash`) that nothing in the decompiled engine actually reads — the
+real game reads `frm_Market_cash`/`frm_Supply_cash` for that label
+(both `"Your Cash"` in the original). Fixed to override the real keys;
+if you're comparing against an older checkout, that's why. Confirmed
+live: after enabling this mod and installing to a real Steam copy, the
+Market and Supply screens show "Your Cash HELLO WORLD MOD ACTIVE" — the
+main planet menu never had a "Your Cash" label to begin with, so there's
+nothing there for this mod to change.
 
 ## Try the full stack
 

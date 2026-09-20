@@ -2,18 +2,36 @@
 
 ## v0.5 — Mod Loader: done
 
-- Decompile → organized `engine/src` → recompile pipeline (zero-mod
-  baseline proven byte-identical in behavior).
+- Decompile → organized `engine/src` → recompile pipeline. The compiled
+  SWF now **actually boots** to the real game menu on the real Steam
+  install, both with zero mods and with a mod enabled — this was blocked
+  for a long stretch (recompiled builds compiled cleanly but hung on a
+  blank window; three separate real bugs, see
+  [Known Issues](Known-Issues)) and is the single biggest risk this
+  milestone carried. A single mod's actual gameplay effect (a
+  `GameStrings` string override) has been visually confirmed live.
 - Mod package format: full-file class override, brand-new classes,
   asset drop-ins, key-level data merge.
-- Conflict detection with priority-based suppression, validated against
-  a real build (not just unit tests) for every override kind.
+- Conflict detection with priority-based suppression — unit-tested
+  (`tests/modloader/conflicts.test.js`,
+  `tests/modloader/full-feature.test.sh`). Stacking two real, disjoint
+  mods together through an actual compile-and-boot (not just the unit
+  tests) hasn't been done yet — only a single mod has been verified
+  end-to-end so far.
 - Touches validation (both directions) and `engineCompat` checking —
   previously documented but unimplemented, now real and tested.
-- Build caching keyed on mod content hashes.
-- Installer/patcher: hash-verify, backup, install, restore.
-- Full headless test coverage across all of the above — see
-  [Testing](Testing).
+- Build caching keyed on mod content hashes **and `engine/src`'s own
+  content** (the latter was a real bug, found and fixed this round — an
+  engine change without a mod-set change used to silently serve a stale
+  cache entry).
+- Installer/patcher: hash-verify, backup, install, restore — `restore`
+  now actually returns the bundle to a byte-identical-to-pristine state
+  (previously left two OS-compatibility patches in place).
+- Headless test coverage for the pipeline logic (conflict detection,
+  cache keys, installer hash/backup/restore) — see
+  [Testing](Testing). This is separate from, and doesn't substitute for,
+  actually launching the compiled SWF — that gap is exactly what let the
+  boot blocker above go unnoticed for as long as it did.
 
 ## v0.9 — Multiplayer: not started
 

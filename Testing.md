@@ -67,4 +67,10 @@ manifest.
 Actually launching the patched game and eyeballing that a mod's change is
 visible — the test suite proves the *mechanism* (right bytes land in the
 right place, compiler accepts them), not that the in-game result looks
-right. Worth doing manually before shipping a real content mod.
+right. Done manually, not automated: zero-mod boot and a single mod's
+actual gameplay effect (`hello-world-mod`'s string override) have both
+been confirmed live on a real Steam install. **Not yet done, manual or
+automated: launching a build with two or more mods stacked together** —
+`build-integration.test.sh`/`full-feature.test.sh` prove multi-mod
+*compiles* merge correctly, but nobody's launched the resulting SWF yet.
+Worth doing before shipping a real content mod that stacks with others.

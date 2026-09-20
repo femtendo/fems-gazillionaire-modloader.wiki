@@ -44,6 +44,11 @@ What it does, in order:
 3. Backs up the verified original to `Gazillionaire.swf.original-backup`
    — refuses to run again and clobber an existing backup.
 4. Copies `build/output/gazillionaire-modded.swf` into place.
+5. On macOS: patches `Info.plist` (opts out of Automatic/Sudden
+   Termination) and `application.xml` (`<visible>true</visible>`, working
+   around an AIR/AVM2 boot-visibility quirk on this platform), then
+   re-signs the bundle ad hoc so the patched contents match its code
+   signature.
 
 ## Uninstalling
 
@@ -51,9 +56,13 @@ What it does, in order:
 tools/installer/install.sh restore
 ```
 
-Copies the backup back over the target, re-verifies its hash against the
-manifest (refuses to restore a corrupted backup), and deletes the backup
-file.
+Copies the backup back over the target, reverts the `Info.plist`/
+`application.xml` patches applied by `install` (macOS only), re-signs,
+re-verifies the restored SWF's hash against the manifest (refuses to
+restore a corrupted backup), and deletes the backup file. Restoring now
+returns the bundle to a state that diffs byte-identical against a
+pristine copy (previously it only reverted the SWF, silently leaving the
+two patches in place).
 
 ## Safety notes
 
