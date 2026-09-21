@@ -16,7 +16,7 @@ classes) rather than just config tweaks.
 
 ## Status
 
-**v0.5 — Mod Loader: done.** Decompile → organized engine source →
+**v0.5 — Mod Loader: TESTING.** Decompile → organized engine source →
 recompile pipeline, mod package format (class/asset/data overrides + new
 classes), conflict detection with priority overrides, build caching, and
 an installer/patcher with hash verification and backup/restore. The
