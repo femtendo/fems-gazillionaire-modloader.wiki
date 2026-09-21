@@ -1,11 +1,6 @@
 # Planets Asset Catalog
 
-Every planet's assets, in one place. Previously these were scattered across
-[Main Game Assets](Asset-Wiki-Main-Game-Assets), [Ships and
-Characters](Asset-Wiki-Ships-and-Characters), and [Resources
-Folder](Asset-Wiki-Resources-Folder) — this page consolidates all of it, one
-planet at a time, so re-skinning a single planet doesn't mean hunting across
-three pages.
+Every planet's assets, in one place. 
 
 ## How planet art is actually used
 
