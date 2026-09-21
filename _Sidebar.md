@@ -11,6 +11,7 @@
 **Asset Wiki**
 - [Asset Wiki](Asset-Wiki)
 - [Main Game Assets](Asset-Wiki-Main-Game-Assets)
+- [Planets](Asset-Wiki-Planets)
 - [Ships and Characters](Asset-Wiki-Ships-and-Characters)
 - [Opponent Portraits](Asset-Wiki-Opponent-Portraits)
 - [Resources Folder](Asset-Wiki-Resources-Folder)
