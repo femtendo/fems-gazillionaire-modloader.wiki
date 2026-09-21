@@ -8,6 +8,14 @@
 - [Example Mods](Example-Mods)
 - [Conflict Resolution](Conflict-Resolution)
 
+**Asset Wiki**
+- [Asset Wiki](Asset-Wiki)
+- [Main Game Assets](Asset-Wiki-Main-Game-Assets)
+- [Ships and Characters](Asset-Wiki-Ships-and-Characters)
+- [Opponent Portraits](Asset-Wiki-Opponent-Portraits)
+- [Resources Folder](Asset-Wiki-Resources-Folder)
+- [Sounds](Asset-Wiki-Sounds)
+
 **Internals (expert reference)**
 - [Engine Architecture & Full Class Tree](Engine-Architecture)
 - [Build Pipeline Internals](Build-Pipeline-Internals)
