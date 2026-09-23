@@ -10,15 +10,16 @@ art/audio, or layer in balance data — not just numeric tweaks.
 ```
 mods/your-mod-name/
   mod.json
-  src/...      # full-file class replacements or brand new classes
-  data/...     # JSON value overrides, merged at the key level
-  assets/...   # drop-in replacement art/audio
+  src/...           # full-file class replacements or brand new classes
+  data/...          # JSON value overrides, merged at the key level
+  assets/...        # drop-in replacement art/audio (compiled in)
+  loose-assets/...  # drop-in replacement art/audio (loaded from disk at runtime)
 ```
 
 You don't need all three subfolders — a mod that only overrides one class
 just needs `src/`.
 
-## The three override kinds
+## The override kinds
 
 ### `src/` — classes
 
@@ -50,6 +51,31 @@ own directory*, and mod assets get merged into the same `assets/`
 subdirectory the engine's classes already point at. See `known-issues.md`
 in the repo for the one real gotcha here (embed path resolution bit the
 original engine-organization pass once already).
+
+### `loose-assets/` — art & audio loaded from disk at runtime (v0.5.1)
+
+Some assets (ships, named NPCs, opponent portraits, and their paired sound
+effects) aren't compiled into the game at all — the game loads them from
+disk by filesystem path at runtime. `assets/` can't reach these; use
+`loose-assets/` instead, mirroring the game's own `Resources/` layout —
+e.g. `loose-assets/SWF/SHIP1.png` overrides the first ship's art,
+`loose-assets/SWF/ZINN2_N.gif` overrides an animated NPC, and
+`loose-assets/MP3/ZINN.mp3` overrides its paired dialogue audio (plain
+passthrough, no conversion needed). You never need to know the original's
+pixel dimensions — the build auto-fits your image. An animated GIF's loop
+count controls whether the in-game animation loops forever or plays once;
+frame timing is preserved as closely as the output's frame rate allows.
+Filenames are matched case-insensitively against the [Asset Wiki](Asset-Wiki)'s
+catalog. Declare every file under `touches.looseAssets` in `mod.json`, same
+validation rules as `touches.assets`. Converting these (and vector
+`assets/`) overrides requires `ffdec` and `ffmpeg` on the build machine —
+see [Known Issues](Known-Issues). Like any other asset override, changes
+only reach your actual game install after re-running the installer.
+
+See the [Asset Wiki](Asset-Wiki) to find which override kind a given asset
+needs — most now support `loose-assets/`, one category (loose pre-build
+resources) is not overridable at all since it's not loaded by the shipped
+game.
 
 ### `data/` — JSON balance/config
 
@@ -85,7 +111,8 @@ list. Minimal example:
   "touches": {
     "classes": ["SomeClassName"],
     "data": ["balance.json"],
-    "assets": ["some-icon.png"]
+    "assets": ["some-icon.png"],
+    "looseAssets": ["SWF/SHIP1.png"]
   },
   "priority": 0
 }

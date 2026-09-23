@@ -13,6 +13,7 @@ without noise.
 | `fourth-example-asset-override` | `fourth-example` | Overriding a drop-in asset — replaces `engine/src/assets/109.png`. |
 | `fifth-example-data-a` | `fifth-example` | Ships `data/balance.json` setting `fuelPriceMultiplier`. |
 | `sixth-example-data-b` | `sixth-example` | Ships `data/balance.json` setting `startingCash` — combines with `fifth-example`'s file via key-level merge (see [Conflict Resolution](Conflict-Resolution)). |
+| `seventh-example-loose-asset` | `seventh-example` | Overriding a loose runtime-loaded asset (v0.5.1) — replaces ship 1's art via `loose-assets/SWF/SHIP1.png`. |
 | `jerma985-mod` | `jerma985-mod` | Same override kind as `hello-world-mod` (full-file `GameStrings` replacement) taken to maximum coverage — every one of the ~3000 string values is replaced with `"Jerma985"`, not just one. Stress-tests the text-override path: confirms every piece of in-game text is reachable and swappable through a single class override, with no string left hardcoded elsewhere. Built, installed to a real Steam copy, and confirmed live — every visible label, including planet names and menu buttons, reads "Jerma985". |
 
 **Note on `hello-world-mod`**: it originally overrode a `GameStrings` key
